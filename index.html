@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorama RGB Neón</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="neon-text">MEMORAMA RGB</h1>
+            <div id="turn-banner" class="turn-banner hidden">
+                Turno de: <strong id="current-turn-label">Jugador 1</strong>
+            </div>
+            <div class="stats">
+                <span id="p1-stat">J1: <strong id="p1-score">0</strong></span>
+                <span id="p2-stat" class="hidden">J2: <strong id="p2-score">0</strong></span>
+                <span>Movimientos: <strong id="moves">0</strong></span>
+                <span>Tiempo: <strong id="timer">00:00</strong></span>
+                <span>Pares: <strong id="pairs">0</strong>/<strong id="total-pairs">8</strong></span>
+            </div>
+        </header>
+
+        <section class="controls">
+            <div class="control-group">
+                <label for="game-mode">Modo:</label>
+                <select id="game-mode">
+                    <option value="solo">1 Jugador</option>
+                    <option value="multiplayer">2 Jugadores (Turnos)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="difficulty">Dificultad:</label>
+                <select id="difficulty">
+                    <option value="6">Fácil (12 cartas)</option>
+                    <option value="8" selected>Normal (16 cartas)</option>
+                    <option value="10">Difícil (20 cartas)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="card-back-style">Reverso:</label>
+                <select id="card-back-style">
+                    <option value="neon-grid">Malla Neón</option>
+                    <option value="cyber-hex">Cyber Hex</option>
+                    <option value="pulse-wave">Onda Pulso</option>
+                    <option value="custom-back">Imagen Propia</option>
+                </select>
+            </div>
+
+            <div class="control-group file-inputs">
+                <label class="btn-upload" for="upload-cards">
+                    📁 Subir Imágenes (Cartas)
+                    <input type="file" id="upload-cards" accept="image/*" multiple hidden>
+                </label>
+                <label class="btn-upload" for="upload-back">
+                    🖼️ Subir Reverso
+                    <input type="file" id="upload-back" accept="image/*" hidden>
+                </label>
+            </div>
+
+            <button id="restart-btn" class="btn-neon">Reiniciar</button>
+        </section>
+
+        <main id="game-board" class="game-board"></main>
+    </div>
+
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content rgb-border">
+            <h2 id="win-title" class="neon-text">¡VICTORIA!</h2>
+            <p id="win-summary">Completaste el tablero en <strong id="final-moves">0</strong> movimientos y <strong id="final-time">00:00</strong>.</p>
+            <button id="play-again-btn" class="btn-neon">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
